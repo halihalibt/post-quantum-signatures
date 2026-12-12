@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "XMSS authentication-path position binding: index-bit flip preserves the root iff the sibling equals the current node",
+  "claim": "AuthPath.result, core-only over tagged hash-tree terms (leaf and internal-node inputs in disjoint tagged ranges, node hash injective on tagged inputs, so root equality is term equality). The verifier fold walks a one-time leaf to the root, each step placing the current node left or right according to the leaf-index bit at that level, beside the sibling subtree. Proved: (1) leaf binding -- with the same path, equal roots give equal one-time leaf values; (2) position binding in exact form -- flipping the index bit at one level, same sibling and same remaining path, leaves the root unchanged if and only if the sibling subtree equals the current node, so a signature path transplants to the mirrored leaf position exactly in that degenerate equal-sibling case and otherwise the root commits to the bit; (3) necessity of using the bits -- a bit-ignoring verifier that always places the current node on the left has a root depending only on the sibling list, so one leaf-and-path pair verifies at every claimed index with those siblings; (4) bit determination at every level -- after any path prefix, the next index bit is determined by the root unless the sibling equals the node reached by the prefix.",
+  "novelty": "Credited #826 proves leaf binding at a fixed leaf index: two accepted signatures at one leaf recovering different one-time leaves contain a Merkle-node collision. It does not ask whether the root binds the leaf position itself. Credited L-tree work (#566/#571) counts compression work and topology, and #886 (open) asks whether the L-tree promotion root determines the WOTS+ endpoint list. This work proves the authentication-path position law: the exact iff for an index-bit flip, the bit-ignoring verifier transplant showing the ordered placement carries the binding, and bit determination after every prefix. No theorem of another record is used.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/826",
+      "relationship": "Credited leaf binding at a fixed leaf index via node-payload collision extraction; position binding across mirrored indices is outside it. No theorem of #826 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/886",
+      "relationship": "Open L-tree promotion root injectivity over the WOTS+ endpoint list; authentication-path index bits and sibling placement are a different walk. No theorem of #886 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/571",
+      "relationship": "Credited L-tree ordered fringe paths as topology; root commitment to leaf position is outside it. No theorem of #571 is used."
+    }
+  ],
+  "research_direction": "Merkle authentication-path binding in hash-based signatures: leaf position commitment and index-bit necessity.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/826",
+        "title": "Credited leanXMSS leaf binding bundle",
+        "authors": [
+          "Credited contributors"
+        ],
+        "relationship": "Proves binding of the one-time leaf at a fixed index; this work formalizes binding of the index position itself.",
+        "priority_evidence": "Credited merged contribution precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Audited credited leaf-binding and L-tree bundles (#826, #566, #571) and open PR titles for authentication path position binding, index-bit and mirrored transplant topics; none covers the bit-flip iff or the bit-ignoring verifier. Merkle path verification is standard; the exact position-binding formalization is this work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-auth-path-position-binding-law.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 (core only, no imports) and audit AuthPath.result (axioms: propext)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized the XMSS authentication-path position binding law for halihalibt (core only, no imports); no theorem of another record is used."
+  },
+  "limitations": "A tagged-term model: leaf and node hash inputs are domain separated and the node hash is injective on tagged inputs, so hash collisions, address tweaks per level, byte encodings of the index and the WOTS+ one-time leaf recovery are outside the theorem -- the theorem isolates what the ordered path fold itself commits to. Sibling subtrees are arbitrary terms; in a balanced tree they have the level's height, which only strengthens the equal-sibling degeneracy reading. The FORS predicate / 5-tuple signature-parameter apparatus does not apply: this is a Merkle authentication-path binding law with no signature parameters, FORS trees or secret-key predicates in scope."
+}
